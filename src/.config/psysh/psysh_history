@@ -1,0 +1,143 @@
+$k = App\Models\Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = App\Models\Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$b->kategori->nama_kategori;   // harus keluar "Elektronik"
+exit
+$k = App\Models\Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = App\Models\Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$b->kategori->nama_kategori;   // harus keluar "Elektronik"
+$k->barang;                    // harus keluar daftar berisi Laptop
+exit
+$k = App\Models\Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = App\Models\Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$b->kategori->nama_kategori;   // harus keluar "Elektronik"
+$k->barang;                    // harus keluar daftar berisi Laptop
+$k = App\Models\Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = App\Models\Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$b->kategori->nama_kategori;
+$k->barang;
+$b->kategori;
+$k->kategori;
+$k->barang->nama
+$k->barang->nama;
+$k->barang->nama;
+$k->barang;
+exit
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$u = User::create(['name' => 'Budi', 'username' => 'budi', 'password' => 'rahasia', 'level' => 'admin']);
+// stok
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);   // 50
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));   // error: Stok tidak cukup
+// opname + selisih
+$o = StokOpname::create(['tanggal' => now(), 'id_gudang' => $g->id_gudang, 'id_petugas' => $u->id_user]);
+$d = DetailOpname::create(['id_opname' => $o->id_stok_opname, 'id_barang' => $b->id_barang, 'stok_sistem' => 50, 'stok_fisik' => 48]);
+$d->selisih;              // -2
+$o->detail->count();      // 1
+$o->petugas->username;    // "budi"
+exit
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$u = User::create(['name' => 'Budi', 'username' => 'budi', 'password' => 'rahasia', 'level' => 'admin']);
+// stok
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);   // 50
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));   // error: Stok tidak cukup
+// opname + selisih
+$o = StokOpname::create(['tanggal' => now(), 'id_gudang' => $g->id_gudang, 'id_petugas' => $u->id_user]);
+$d = DetailOpname::create(['id_opname' => $o->id_stok_opname, 'id_barang' => $b->id_barang, 'stok_sistem' => 50, 'stok_fisik' => 48]);
+$d->selisih;              // -2
+$o->detail->count();      // 1
+$o->petugas->username;    // "budi"
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$u = User::create(['name' => 'Budi', 'username' => 'budi', 'password' => 'rahasia', 'level' => 'admin']);
+// stok
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);   // 50
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));   // error: Stok tidak cukup
+// opname + selisih
+$o = StokOpname::create(['tanggal' => now(), 'id_gudang' => $g->id_gudang, 'id_petugas' => $u->id_user]);
+$d = DetailOpname::create(['id_opname' => $o->id_stok_opname, 'id_barang' => $b->id_barang, 'stok_sistem' => 50, 'stok_fisik' => 48]);
+$d->selisih;              // -2
+$o->detail->count();      // 1
+$o->petugas->username;    // "budi"
+exit
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$u = User::create(['name' => 'Budi', 'username' => 'budi', 'password' => 'rahasia', 'level' => 'admin']);
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));
+$o = StokOpname::create(['tanggal' => now(), 'id_gudang' => $g->id_gudang, 'id_petugas' => $u->id_user]);
+$d = DetailOpname::create(['id_opname' => $o->id_stok_opname, 'id_barang' => $b->id_barang, 'stok_sistem' => 50, 'stok_fisik' => 48]);
+$d->selisih;
+$o->petugas->username;
+exit
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$u = User::create(['name' => 'Budi', 'username' => 'budi', 'password' => 'rahasia', 'level' => 'admin']);
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));
+exit
+use App\Models\{Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$b = Barang::find(1); $g = Gudang::find(1); $u = User::find(1);
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));
+exit
+use App\Models\{Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};use App\Models\{Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use App\Models\{Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$b = Barang::find(1); $g = Gudang::find(1); $u = User::find(1);
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+exit
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));
+$o = StokOpname::create(['tanggal' => now(), 'id_gudang' => $g->id_gudang, 'id_petugas' => $u->id_user]);
+$d = DetailOpname::create(['id_opname' => $o->id_stok_opname, 'id_barang' => $b->id_barang, 'stok_sistem' => 50, 'stok_fisik' => 48]);
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+exit
+use App\Models\{Kategori, Barang, Gudang, User, StokGudang, StokOpname, DetailOpname};
+use Illuminate\Support\Facades\DB;
+$k = Kategori::create(['nama_kategori' => 'Elektronik']);
+$b = Barang::create(['id_kategori' => $k->id_kategori, 'nama' => 'Laptop']);
+$g = Gudang::create(['nama_gudang' => 'Gudang A']);
+$u = User::create(['name' => 'Budi', 'username' => 'budi', 'password' => 'rahasia', 'level' => 'admin']);
+DB::transaction(fn () => StokGudang::tambahStok($b->id_barang, $g->id_gudang, 50));
+StokGudang::cekStok($b->id_barang, $g->id_gudang);
+DB::transaction(fn () => StokGudang::kurangiStok($b->id_barang, $g->id_gudang, 100));
+$o = StokOpname::create(['tanggal' => now(), 'id_gudang' => $g->id_gudang, 'id_petugas' => $u->id_user]);
+$d = DetailOpname::create(['id_opname' => $o->id_stok_opname, 'id_barang' => $b->id_barang, 'stok_sistem' => 50, 'stok_fisik' => 48]);
+$d->selisih;
+$o->petugas->username;
+exit

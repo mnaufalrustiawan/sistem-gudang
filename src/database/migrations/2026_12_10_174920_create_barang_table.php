@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('barang', function (Blueprint $table) {
             $table->id('id_barang');
             $table->foreignId('id_kategori')->constrained('kategori', 'id_kategori');
+            $table->string('nama');
+            $table->string('ket')->nullable();
             $table->timestamps();
         });
     }
