@@ -27,7 +27,4 @@
     </div>
 </div>
 
-@if (auth()->user()->punyaLevel('admin'))
-    <a href="/coba-admin" class="btn btn-outline-secondary mt-4">Tes halaman khusus admin</a>
-@endif
 @endsection

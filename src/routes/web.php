@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\GudangController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\UserController;
 use App\Models\Barang;
 use App\Models\Gudang;
 use App\Models\Kategori;
@@ -11,6 +15,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
+//untuk yang login
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('dashboard', [
@@ -25,6 +30,9 @@ Route::middleware('auth')->group(function () {
     //contoh halaman khusus admin, untuk tes hak akses
 
     Route::middleware('level:admin')->group(function () {
-        Route::get('/coba-admin', fn () => 'Halo admin! Halamman ini hanya untuk admin');
+        Route::resource('kategori', KategoriController::class)->except('show');
+        Route::resource('gudang', GudangController::class)->except('show');
+        Route::resource('barang', BarangController::class)->except('show');
+        Route::resource('user', UserController::class)->except('show');
     });
 });
