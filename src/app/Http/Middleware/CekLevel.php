@@ -16,7 +16,7 @@ class CekLevel
     public function handle(Request $request, Closure $next, string ...$level): Response
     {
         if (! $request->user() || ! $request->user()->punyaLevel(...$level)){
-            abort(403, 'Anda tidak punya akses ke halaman ini')
+            abort(403, 'Anda tidak punya akses ke halaman ini');
         }
         return $next($request);
     }

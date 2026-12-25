@@ -12,7 +12,7 @@ class Gudang extends Model
 
     public function stokgudang()
     {
-        return $this->hasMany(StockGudang::class, 'id_gudang', 'id_gudang');
+        return $this->hasMany(StokGudang::class, 'id_gudang', 'id_gudang');
     }
 
     public function transaksiMasuk()
@@ -38,6 +38,6 @@ class Gudang extends Model
 
     public function stockOpname()
     {
-        return $this->hasMany(StockOpname::class, 'id_gudang', 'id_gudang');
+        return $this->hasMany(StokOpname::class, 'id_gudang', 'id_gudang');
     }
 }

@@ -4,20 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use Illuminate\Http\Request;
-use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class KategoriController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $daftarkategori = Kategori::withCount('barang')
-            ->when($request->q, fn($query, $q) => $query->where('nama_kategori', 'like', "%($q)%"))
+        $daftarKategori = Kategori::withCount('barang')
+            ->when($request->q, fn($query, $q) => $query->where('nama_kategori', 'like', "%{$q}%"))
             ->orderBy('nama_kategori')
             ->paginate(10)
             ->withQueryString();
+        // dd('CONTROLLER JALAN', $daftarKategori->count());
+
+        return view('kategori.index', compact('daftarKategori'));
     }
 
     /**
@@ -26,8 +29,6 @@ class KategoriController extends Controller
     public function create()
     {
         return view('kategori.form', ['kategori' => new Kategori()]);
-
-        return redirect()->route('kategori.index')->with('sukses', 'kategori berhasil ditambahkan');
     }
 
     /**
@@ -63,7 +64,7 @@ class KategoriController extends Controller
     {
         $kategori->update($this->validasi($request, $kategori));
         
-        return redirect()->route('kategori.index')->with('sukses', 'kategori berhasil diubah');
+        return redirect()->route('kategori.index')->with('sukses', 'Kategori berhasil diubah');
     }
 
     /**
@@ -80,7 +81,7 @@ class KategoriController extends Controller
         return redirect()->route('kategori.index')->with('sukses', 'Kategori berhasil dihapus');
     }
 
-    private function validasi(Request $reques, ?Kategori $kategori = null): array
+    private function validasi(Request $request, ?Kategori $kategori = null): array
     {
         return $request->validate([
             'nama_kategori' => [

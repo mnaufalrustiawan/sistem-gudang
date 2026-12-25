@@ -13,7 +13,7 @@ class GudangController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $daftarGudang = Gudang::withSum('stokGudang as total_stok', 'stok')
             ->when($request->q, function ($query, $q) {
@@ -22,8 +22,8 @@ class GudangController extends Controller
             })
             ->orderBy('nama_gudang')
             ->paginate(10)
-            ->withQuereyString();
-        return view('gudang_index', compact('daftarGudang'));
+            ->withQueryString();
+        return view('gudang.index', compact('daftarGudang'));
     }
 
     /**
@@ -79,7 +79,7 @@ class GudangController extends Controller
             ||$gudang->transaksiKeluar()->exists()
             ||$gudang->mutasikeluar()->exists()
             ||$gudang->mutasiMasuk()->exists()
-            ||$gudang->stokOpname()=>exists();
+            ||$gudang->stokOpname()->exists();
         
         if ($sudahDipakai) {
             return back()->with('gagal', 'Gudang tidak bisa dihapus karena sudah punya riwayat transaksi.');
@@ -87,7 +87,7 @@ class GudangController extends Controller
         DB::transaction(function () use ($gudang) {
             $gudang->stokGudang()->delete();
             $gudang->delete();
-        })
+        });
         return redirect()->route('gudang.index')->with('sukses', 'Gudang berhasil dihapus.');
     }
     

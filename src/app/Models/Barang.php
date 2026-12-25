@@ -15,7 +15,7 @@ class Barang extends Model
         return $this->belongsTo(Kategori::class, 'id_kategori', 'id_kategori');
     }
 
-    public function stockGudang()
+    public function stokGudang()
     {
         return $this->hasMany(StokGudang::class, 'id_barang', 'id_barang');
     }
