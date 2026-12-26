@@ -27,7 +27,7 @@ class TransaksiKeluar extends Model
 
     public function detail()
     {
-        return $this->hasMany(DetailKeluar::class, 'id_transaksi', 'id_transaksi');
+        return $this->hasMany(DetailKeluar::class, 'id_transaksi_keluar', 'id_transaksi_keluar');   
     }
 
 

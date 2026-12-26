@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class DetailMutasi extends Model
 {
-    protected $table = 'detail_masuk';
+    protected $table = 'detail_mutasi';
     protected $fillable = 
     [
         'id_transaksi_mutasi',

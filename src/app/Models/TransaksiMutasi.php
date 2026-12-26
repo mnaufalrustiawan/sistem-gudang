@@ -37,7 +37,7 @@ class TransaksiMutasi extends Model
     }
     public function detail()
     {
-        return $this->haaMany(DetailMutasi::class, 'id_transaksi_mutasi', 'id_transaksi_mutasi');
+        return $this->hasMany(DetailMutasi::class, 'id_transaksi_mutasi', 'id_transaksi_mutasi');
     }
 
     
